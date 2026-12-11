@@ -1,722 +1,907 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>콩닥콩닥 랜덤챗</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#f3f9ff;
-  --card:#ffffff;
-  --text:#2f4456;
-  --sub:#7d95a8;
-  --line:#d7ebf9;
-  --accent:#49aff5;
-  --accent-2:#ff8fb1;
-  --on:#ffffff;
-  --soft:#e3f3ff;
-  --me:#cbe9ff;
-  --other:#e9f7e6;
-  --sh:0 8px 22px rgba(73,175,245,.16);
-}
-[data-theme=dark]{
-  --bg:#0f1721;
-  --card:#182330;
-  --text:#e8f2fa;
-  --sub:#8ea6ba;
-  --line:#293e52;
-  --accent:#76c6ff;
-  --accent-2:#ff9ebb;
-  --on:#081e2c;
-  --soft:#21374b;
-  --me:#234d6b;
-  --other:#253d37;
-  --sh:0 8px 22px rgba(0,0,0,.38);
-}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html,body{height:100%;margin:0}
-body{
-  font-family:'Jua','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
-  background:
-    radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 42%),
-    radial-gradient(circle at 90% 88%, color-mix(in srgb, var(--accent-2) 12%, transparent), transparent 45%),
-    var(--bg);
-  color:var(--text);
-  font-size:16px;
-  line-height:1.5;
-  transition:background .22s,color .22s;
-}
-button,input{font:inherit;color:inherit}
-.app{
-  max-width:720px;
-  height:100dvh;
-  margin:0 auto;
-  display:flex;
-  flex-direction:column;
-  padding:calc(10px + env(safe-area-inset-top)) 14px env(safe-area-inset-bottom);
-}
-header{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:8px 4px 14px;
-}
-header h1{
-  font-size:24px;
-  margin:0;
-  flex:1;
-  letter-spacing:-.4px;
-  display:flex;
-  align-items:center;
-  gap:6px;
-}
-.ico{
-  border:1px solid var(--line);
-  background:var(--card);
-  border-radius:50%;
-  width:42px;
-  height:42px;
-  cursor:pointer;
-  font-size:18px;
-  box-shadow:var(--sh);
-  transition:transform .14s,border-color .15s;
-}
-.ico:hover{border-color:var(--accent)}
-.ico:active{transform:scale(.94)}
-.chip-nick{
-  background:var(--soft);
-  border:1px solid var(--line);
-  border-radius:999px;
-  padding:6px 13px;
-  font-size:14px;
-  cursor:pointer;
-  transition:transform .14s,background .15s;
-}
-.chip-nick:hover{transform:translateY(-1px)}
-section{flex:1;min-height:0;display:flex;flex-direction:column}
-.card{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:24px;
-  padding:20px;
-  box-shadow:var(--sh);
-}
-input[type=text]{
-  width:100%;
-  background:var(--bg);
-  border:2px solid var(--line);
-  border-radius:16px;
-  padding:11px 15px;
-  outline:none;
-  transition:border-color .15s,box-shadow .15s;
-}
-input[type=text]:focus{
-  border-color:var(--accent);
-  box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
-}
-.btn{
-  background:var(--accent);
-  color:var(--on);
-  border:0;
-  border-radius:16px;
-  padding:11px 18px;
-  cursor:pointer;
-  white-space:nowrap;
-  box-shadow:0 4px 12px color-mix(in srgb, var(--accent) 28%, transparent);
-  transition:transform .14s,opacity .15s;
-}
-.btn:hover:not(:disabled){opacity:.94;transform:translateY(-1px)}
-.btn:active:not(:disabled){transform:scale(.97)}
-.btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
-.btn.ghost{
-  background:var(--soft);
-  color:var(--text);
-  box-shadow:none;
-}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>몽글톡 — 귀여운 카테고리 랜덤채팅</title>
+  <!-- 귀여운 한글 웹폰트 (주아체 + 고운돋움) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8f9fc;
+      --surface: #ffffff;
+      --surface-soft: #f1f4f9;
+      --text: #222530;
+      --text-muted: #72798f;
+      --border: #e4e8f2;
+      --primary: #ff7aa2;
+      --primary-hover: #ff6190;
+      --primary-soft: rgba(255, 122, 162, 0.14);
+      --secondary: #7c8aff;
+      --bubble-me: #ff7aa2;
+      --bubble-me-text: #ffffff;
+      --bubble-other: #f1f4f9;
+      --bubble-other-text: #222530;
+      --shadow: 0 8px 24px rgba(34, 37, 48, 0.06);
+    }
 
-/* 닉네임 게이트 */
-#gate{justify-content:center;padding-bottom:10vh}
-#gate .card{text-align:center;display:grid;gap:14px;max-width:440px;width:100%;margin:0 auto}
-#gate .big{font-size:60px;line-height:1.1;animation:floaty 2.6s ease-in-out infinite}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.sub{color:var(--sub);font-size:14px}
+    [data-theme="dark"] {
+      --bg: #13151c;
+      --surface: #1b1e28;
+      --surface-soft: #242836;
+      --text: #f3f5fa;
+      --text-muted: #969eb5;
+      --border: #2c3142;
+      --primary: #ff85a9;
+      --primary-hover: #ff6b97;
+      --primary-soft: rgba(255, 133, 169, 0.16);
+      --secondary: #8e9aff;
+      --bubble-me: #ff759f;
+      --bubble-me-text: #ffffff;
+      --bubble-other: #262b3a;
+      --bubble-other-text: #f3f5fa;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
 
-/* 로비 */
-.bar{display:flex;gap:8px;margin-bottom:10px;align-items:center;flex-wrap:wrap}
-.bar input{flex:1;min-width:180px}
-.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chips button{
-  border:1px solid var(--line);
-  background:var(--card);
-  border-radius:999px;
-  padding:6px 14px;
-  cursor:pointer;
-  white-space:nowrap;
-  font-size:14px;
-  transition:all .15s;
-}
-.chips button:hover{border-color:var(--accent)}
-.chips button.on{
-  background:var(--accent);
-  color:var(--on);
-  border-color:var(--accent);
-}
-#make{display:grid;gap:10px;margin-bottom:12px}
-.make-head{display:flex;justify-content:space-between;align-items:center}
-#list{flex:1;overflow-y:auto;display:grid;gap:10px;align-content:start;padding-bottom:14px}
-.room{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:20px;
-  padding:13px 16px;
-  box-shadow:var(--sh);
-  transition:transform .14s,border-color .15s;
-}
-.room:hover{transform:translateY(-1px);border-color:color-mix(in srgb, var(--accent) 55%, var(--line))}
-.room .info{flex:1;min-width:0}
-.room b{display:block;font-weight:400;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.meta{display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap}
-.tag{
-  display:inline-block;
-  background:var(--soft);
-  border-radius:999px;
-  padding:1px 10px;
-  font-size:13px;
-}
-.empty{
-  text-align:center;
-  color:var(--sub);
-  padding:42px 16px;
-  background:color-mix(in srgb, var(--card) 65%, transparent);
-  border:1px dashed var(--line);
-  border-radius:22px;
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-/* 채팅방 */
-#chat .top{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding-bottom:10px;
-}
-#chat .top div{flex:1;min-width:0}
-#chat .top b{font-weight:400;font-size:19px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#msgs{
-  flex:1;
-  overflow-y:auto;
-  display:flex;
-  flex-direction:column;
-  gap:9px;
-  padding:14px;
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:24px;
-  box-shadow:var(--sh);
-}
-.msg{max-width:78%;align-self:flex-start}
-.msg.me{align-self:flex-end}
-.msg .mn{font-size:13px;margin:0 8px 3px}
-.bub{
-  background:var(--other);
-  border-radius:18px 18px 18px 6px;
-  padding:9px 14px;
-  word-break:break-word;
-  white-space:pre-wrap;
-}
-.me .bub{
-  background:var(--me);
-  border-radius:18px 18px 6px 18px;
-}
-.sys{
-  align-self:center;
-  color:var(--sub);
-  font-size:13px;
-  background:var(--bg);
-  border:1px solid var(--line);
-  border-radius:999px;
-  padding:3px 13px;
-}
-#send{display:flex;gap:8px;padding:10px 0 14px}
-#send input{flex:1}
+    body {
+      font-family: 'Gowun Dodum', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
 
-#toast{
-  position:fixed;
-  left:50%;
-  bottom:calc(24px + env(safe-area-inset-bottom));
-  transform:translateX(-50%);
-  background:var(--text);
-  color:var(--bg);
-  padding:9px 18px;
-  border-radius:999px;
-  font-size:14px;
-  opacity:0;
-  pointer-events:none;
-  transition:opacity .25s;
-  z-index:20;
-  white-space:nowrap;
-}
-#toast.on{opacity:1}
+    h1, h2, h3, .cute-title, .badge, .btn-cute {
+      font-family: 'Jua', sans-serif;
+      letter-spacing: 0.3px;
+    }
 
-@media (prefers-reduced-motion:reduce){
-  *{transition:none!important;animation:none!important}
-}
-</style>
+    /* 상단 네비게이션 */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.5rem;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-pill {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-family: 'Jua', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .icon-btn {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-family: 'Jua', sans-serif;
+      font-size: 0.92rem;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* 메인 컨테이너 */
+    .container {
+      max-width: 920px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 닉네임 입장 화면 */
+    .welcome-card {
+      max-width: 440px;
+      width: 100%;
+      margin: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .welcome-emoji {
+      font-size: 3.2rem;
+      margin-bottom: 12px;
+      display: inline-block;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .welcome-card h2 {
+      font-size: 1.7rem;
+      margin-bottom: 8px;
+    }
+
+    .welcome-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: 'Gowun Dodum', sans-serif;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus, select:focus {
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 20px;
+      border: none;
+      border-radius: 16px;
+      background: var(--primary);
+      color: #fff;
+      font-family: 'Jua', sans-serif;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    /* 로비 (방 찾기 & 방 만들기) */
+    .lobby-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .category-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .cat-chip {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: 'Jua', sans-serif;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cat-chip.active, .cat-chip:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .room-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
+    }
+
+    .room-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .room-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .room-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    .room-count {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .room-title {
+      font-size: 1.22rem;
+      font-family: 'Jua', sans-serif;
+      line-height: 1.35;
+    }
+
+    .room-host {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* 채팅방 화면 */
+    .chat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 130px);
+      min-height: 480px;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .msg-system {
+      align-self: center;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 75%;
+    }
+
+    .msg-row.me {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .msg-row.other {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+
+    .msg-sender {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      padding: 0 6px;
+    }
+
+    .msg-bubble {
+      padding: 11px 16px;
+      border-radius: 20px;
+      font-size: 0.98rem;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .msg-row.me .msg-bubble {
+      background: var(--bubble-me);
+      color: var(--bubble-me-text);
+      border-bottom-right-radius: 6px;
+    }
+
+    .msg-row.other .msg-bubble {
+      background: var(--bubble-other);
+      color: var(--bubble-other-text);
+      border-bottom-left-radius: 6px;
+    }
+
+    .msg-time {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      padding: 0 6px;
+    }
+
+    .chat-input-area {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+      background: var(--surface);
+    }
+
+    /* 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 26px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-family: 'Jua', sans-serif;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+
+    .form-field {
+      margin-bottom: 16px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
 </head>
 <body>
-<div class="app">
   <header>
-    <h1><span>🐸</span> 콩닥콩닥 랜덤챗</h1>
-    <button class="chip-nick" id="nickBtn" hidden title="닉네임 바꾸기"></button>
-    <button class="ico" id="theme" aria-label="화이트/다크 모드 전환">🌙</button>
+    <div class="logo cute-title" id="homeLogo">🫧 몽글톡</div>
+    <div class="header-right">
+      <div class="user-pill hidden" id="nicknamePill" title="닉네임 변경">
+        <span>🐰</span>
+        <span id="currentNicknameText">닉네임</span>
+      </div>
+      <button class="icon-btn" id="themeToggleBtn">🌙 다크모드</button>
+    </div>
   </header>
 
-  <section id="gate">
-    <form class="card" id="gateForm">
-      <div class="big">🐸</div>
-      <div style="font-size:19px">오늘 쓸 귀여운 닉네임을 알려주세요!</div>
-      <input type="text" id="nickIn" maxlength="12" placeholder="닉네임 (최대 12자)" autocomplete="off" required>
-      <button class="btn">두근두근 시작하기</button>
-      <div class="sub">별도 서버 없이 브라우저끼리 직접 연결돼요.<br>대화 내용은 저장되지 않아요.</div>
-    </form>
-  </section>
-
-  <section id="lobby" hidden>
-    <div class="bar">
-      <button class="btn" id="randBtn">🎲 랜덤 입장</button>
-      <button class="btn ghost" id="makeBtn">✨ 방 만들기</button>
-      <span class="sub" id="status" style="margin-left:auto">연결 준비 중...</span>
-    </div>
-
-    <form class="card" id="make" hidden>
-      <div class="make-head">
-        <span>새 채팅방 열기</span>
-        <button type="button" class="chip-nick" id="closeMake">닫기</button>
+  <main class="container">
+    <!-- 1. 닉네임 설정 화면 -->
+    <section class="welcome-card" id="welcomeView">
+      <div class="welcome-emoji">🧸</div>
+      <h2>반가워요! 닉네임을 정해볼까요?</h2>
+      <p>관심사가 통하는 친구들과 가볍고 따뜻하게 대화해 보세요.</p>
+      <div class="input-group">
+        <input type="text" id="nicknameInput" maxlength="12" placeholder="귀여운 닉네임 입력 (최대 12자)" />
+        <button class="icon-btn" id="randomNickBtn" title="랜덤 닉네임 생성">🎲</button>
       </div>
-      <input type="text" id="rName" maxlength="20" placeholder="방 이름 (예: 밤샘 수다방)" autocomplete="off" required>
-      <input type="text" id="rCat" maxlength="12" placeholder="카테고리 선택 또는 직접 입력" autocomplete="off" required>
-      <div class="chips" id="sugg"></div>
-      <button class="btn">방 만들고 들어가기</button>
-    </form>
+      <button class="btn-primary" id="enterLobbyBtn">입장하기 ✨</button>
+    </section>
 
-    <div class="bar">
-      <input type="text" id="q" placeholder="🔍 방 이름이나 카테고리로 찾아보기" autocomplete="off">
-    </div>
-    <div class="chips" id="cats"></div>
-    <div id="list"></div>
-  </section>
+    <!-- 2. 채팅방 로비 (카테고리 필터 & 검색 & 방 생성) -->
+    <section id="lobbyView" class="hidden">
+      <div class="lobby-top">
+        <div>
+          <h2 style="font-size: 1.55rem;">지금 열려있는 채팅방 🎈</h2>
+          <p style="color: var(--text-muted); font-size: 0.92rem;">원하는 카테고리를 고르거나 새 방을 만들어 보세요!</p>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button class="icon-btn" id="randomMatchBtn" style="background: var(--primary-soft); color: var(--primary); border-color: transparent;">⚡ 바로 랜덤입장</button>
+          <button class="btn-primary" id="openCreateModalBtn" style="width: auto; padding: 10px 18px; font-size: 1rem;">+ 방 만들기</button>
+        </div>
+      </div>
 
-  <section id="chat" hidden>
-    <div class="top">
-      <button class="ico" id="leave" aria-label="방 나가기">←</button>
-      <div>
-        <b id="cName"></b>
-        <span class="sub" id="cInfo"></span>
+      <div class="category-bar" id="categoryBar"></div>
+
+      <div class="search-row">
+        <input type="text" id="roomSearchInput" placeholder="🔍 방 제목이나 방장 닉네임으로 검색..." />
+      </div>
+
+      <div class="room-grid" id="roomGrid"></div>
+    </section>
+
+    <!-- 3. 채팅방 내부 화면 -->
+    <section id="chatView" class="chat-box hidden">
+      <div class="chat-header">
+        <div>
+          <span class="badge" id="chatRoomCategory">수다</span>
+          <h3 id="chatRoomTitle" style="font-size: 1.25rem; margin-top: 4px;">채팅방 제목</h3>
+        </div>
+        <button class="icon-btn" id="leaveRoomBtn">나가기 🚪</button>
+      </div>
+
+      <div class="chat-messages" id="chatMessages"></div>
+
+      <form class="chat-input-area" id="chatForm">
+        <input type="text" id="chatInput" placeholder="따뜻한 메시지를 입력해 보세요..." autocomplete="off" />
+        <button type="submit" class="btn-primary" style="width: auto; padding: 0 22px;">전송</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- 방 만들기 모달 -->
+  <div class="modal-backdrop" id="createModal">
+    <div class="modal-card">
+      <h3>✨ 새 채팅방 만들기</h3>
+      <div class="form-field">
+        <label class="form-label">카테고리 선택</label>
+        <select id="newRoomCategory">
+          <option value="수다">💬 일상/수다</option>
+          <option value="게임">🎮 게임/같이하기</option>
+          <option value="고민상담">🌙 연애/고민상담</option>
+          <option value="취미">🎨 음악/영화/취미</option>
+          <option value="코딩">💻 코딩/작업실</option>
+          <option value="기타">🍀 자유주제</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label class="form-label">방 제목</label>
+        <input type="text" id="newRoomTitle" maxlength="28" placeholder="예: 심심한 사람 들어와요~ 🍪" />
+      </div>
+      <div class="modal-actions">
+        <button class="icon-btn" id="cancelCreateBtn" style="flex: 1;">취소</button>
+        <button class="btn-primary" id="confirmCreateBtn" style="flex: 2;">방 만들고 입장하기</button>
       </div>
     </div>
-    <div id="msgs" aria-live="polite"></div>
-    <form id="send">
-      <input type="text" id="msgIn" maxlength="300" placeholder="메시지를 입력해 보세요..." autocomplete="off">
-      <button class="btn">전송</button>
-    </form>
-  </section>
-</div>
-<div id="toast"></div>
+  </div>
 
-<script type="module">
-// ⚠️ 다른 사람과 로비/방이 섞이지 않도록 본인만의 고유 문자열로 바꿔 주세요!
-const APP_ID = 'koongdak-random-chat-CHANGE-ME';
-const MAX_MEMBERS = 8;
-const SUGGEST = ['잡담', '게임', '공부', '음악', '고민상담', '운동', '먹방', '애니·영화'];
+  <script>
+    // 상태 관리
+    const CATEGORIES = ["전체", "수다", "게임", "고민상담", "취미", "코딩", "기타"];
+    const RANDOM_ADJECTIVES = ["말랑한", "졸린", "신난", "포근한", "반짝이는", "달콤한", "엉뚱한", "수줍은"];
+    const RANDOM_ANIMALS = ["쿼카", "수달", "아기곰", "토끼", "고양이", "햄스터", "펭귄", "다람쥐"];
 
-const $ = s => document.querySelector(s);
-const el = (t, c, x) => {
-  const e = document.createElement(t);
-  if (c) e.className = c;
-  if (x != null) e.textContent = x;
-  return e;
-};
-const clean = (s, n) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
-const store = {
-  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
-  set(k, v) { try { localStorage.setItem(k, v); } catch {} }
-};
-const hue = s => {
-  let h = 0;
-  for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) % 360;
-  return `hsl(${h} 65% 54%)`;
-};
+    let nickname = localStorage.getItem("mongle_nick") || "";
+    let selectedCategory = "전체";
+    let currentRoom = null;
 
-let toastT;
-function toast(m) {
-  const t = $('#toast');
-  t.textContent = m;
-  t.classList.add('on');
-  clearTimeout(toastT);
-  toastT = setTimeout(() => t.classList.remove('on'), 2200);
-}
+    // 같은 브라우저 다른 탭과 실시간 대화 동기화를 위한 BroadcastChannel
+    const channel = new BroadcastChannel("mongle_random_chat_v1");
 
-/* 테마 (화이트 / 다크) */
-function setTheme(t) {
-  document.documentElement.dataset.theme = t;
-  store.set('theme', t);
-  $('#theme').textContent = t === 'dark' ? '☀️' : '🌙';
-}
-setTheme(store.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
-$('#theme').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+    // 기본 제공 채팅방 목록 (localStorage 연동)
+    const DEFAULT_ROOMS = [
+      { id: "room-1", category: "수다", title: "오늘 하루 어땠어요? 편하게 수다떨어요 ☕", host: "포근한수달", count: 3, isBot: true },
+      { id: "room-2", category: "게임", title: "롤 / 발로란트 같이 하실 분 구해요! 🎮", host: "신난쿼카", count: 2, isBot: true },
+      { id: "room-3", category: "고민상담", title: "새벽 감성 고민 들어드립니다 🌙", host: "달콤한고양이", count: 1, isBot: true },
+      { id: "room-4", category: "취미", title: "인생 영화나 플레이리스트 추천해 주세요 🎧", host: "반짝이는토끼", count: 4, isBot: true },
+      { id: "room-5", category: "코딩", title: "깃허브 잔디 심으면서 각자 작업할 분 💻", host: "졸린아기곰", count: 2, isBot: true }
+    ];
 
-/* 화면 전환 */
-const show = id => ['gate', 'lobby', 'chat'].forEach(x => $('#' + x).hidden = x !== id);
-
-/* 닉네임 */
-let nick = clean(store.get('nick'), 12);
-function applyNick() {
-  $('#nickBtn').hidden = !nick;
-  $('#nickBtn').textContent = '🐸 ' + nick;
-}
-$('#gateForm').onsubmit = e => {
-  e.preventDefault();
-  const n = clean($('#nickIn').value, 12);
-  if (!n) return;
-  nick = n;
-  store.set('nick', n);
-  applyNick();
-  goLobby();
-};
-$('#nickBtn').onclick = () => {
-  const n = clean(prompt('새 닉네임을 입력해 주세요 (최대 12자)', nick), 12);
-  if (n) {
-    nick = n;
-    store.set('nick', n);
-    applyNick();
-    toast('닉네임이 변경되었어요!');
-  }
-};
-
-/* P2P 네트워크 (Trystero) */
-let joinRoom, lobby, sendRooms;
-const lobbyPeers = new Set();
-const rooms = new Map();
-let cur = null, chat = null, chatPeers = new Set(), peerNick = new Map();
-let activeCat = '전체', bootP = null;
-
-function boot() {
-  if (!bootP) bootP = doBoot().then(ok => { if (!ok) bootP = null; return ok; });
-  return bootP;
-}
-
-async function doBoot() {
-  try {
-    ({ joinRoom } = await import('https://esm.sh/trystero'));
-  } catch (err) {
-    console.error(err);
-    $('#status').textContent = '연결 모듈 로딩 실패 😢';
-    return false;
-  }
-  lobby = joinRoom({ appId: APP_ID }, 'lobby');
-  let get;
-  [sendRooms, get] = lobby.makeAction('rooms');
-
-  lobby.onPeerJoin(id => {
-    lobbyPeers.add(id);
-    announce(id);
-    status();
-  });
-  lobby.onPeerLeave(id => {
-    lobbyPeers.delete(id);
-    status();
-  });
-
-  get(d => {
-    if (!Array.isArray(d)) return;
-    for (const r of d.slice(0, 10)) {
-      const id = clean(r?.id, 12);
-      if (!id) continue;
-      if (r.gone) {
-        rooms.delete(id);
-        continue;
+    function getRooms() {
+      const saved = localStorage.getItem("mongle_rooms");
+      if (!saved) {
+        localStorage.setItem("mongle_rooms", JSON.stringify(DEFAULT_ROOMS));
+        return [...DEFAULT_ROOMS];
       }
-      rooms.set(id, {
-        id,
-        name: clean(r.name, 20) || '이름 없는 방',
-        cat: clean(r.cat, 12) || '기타',
-        count: Math.max(1, Math.min(99, +r.count || 1)),
-        seen: Date.now()
+      return JSON.parse(saved);
+    }
+
+    function saveRooms(rooms) {
+      localStorage.setItem("mongle_rooms", JSON.stringify(rooms));
+    }
+
+    // DOM 요소
+    const welcomeView = document.getElementById("welcomeView");
+    const lobbyView = document.getElementById("lobbyView");
+    const chatView = document.getElementById("chatView");
+    const nicknameInput = document.getElementById("nicknameInput");
+    const nicknamePill = document.getElementById("nicknamePill");
+    const currentNicknameText = document.getElementById("currentNicknameText");
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const categoryBar = document.getElementById("categoryBar");
+    const roomGrid = document.getElementById("roomGrid");
+    const roomSearchInput = document.getElementById("roomSearchInput");
+    const createModal = document.getElementById("createModal");
+    const chatMessages = document.getElementById("chatMessages");
+
+    // 테마 (화이트 / 다크 모드)
+    function applyTheme(theme) {
+      if (theme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+        themeToggleBtn.textContent = "☀️ 화이트모드";
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+        themeToggleBtn.textContent = "🌙 다크모드";
+      }
+      localStorage.setItem("mongle_theme", theme);
+    }
+
+    themeToggleBtn.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      applyTheme(isDark ? "light" : "dark");
+    });
+
+    // 랜덤 닉네임 생성
+    function generateRandomNickname() {
+      const adj = RANDOM_ADJECTIVES[Math.floor(Math.random() * RANDOM_ADJECTIVES.length)];
+      const ani = RANDOM_ANIMALS[Math.floor(Math.random() * RANDOM_ANIMALS.length)];
+      return `${adj}${ani}`;
+    }
+
+    document.getElementById("randomNickBtn").addEventListener("click", () => {
+      nicknameInput.value = generateRandomNickname();
+    });
+
+    // 화면 전환
+    function showView(viewName) {
+      welcomeView.classList.add("hidden");
+      lobbyView.classList.add("hidden");
+      chatView.classList.add("hidden");
+
+      if (viewName === "welcome") {
+        welcomeView.classList.remove("hidden");
+      } else if (viewName === "lobby") {
+        lobbyView.classList.remove("hidden");
+        renderCategories();
+        renderRooms();
+      } else if (viewName === "chat") {
+        chatView.classList.remove("hidden");
+      }
+    }
+
+    function setNickname(newNick) {
+      nickname = newNick.trim() || generateRandomNickname();
+      localStorage.setItem("mongle_nick", nickname);
+      currentNicknameText.textContent = nickname;
+      nicknamePill.classList.remove("hidden");
+    }
+
+    document.getElementById("enterLobbyBtn").addEventListener("click", () => {
+      setNickname(nicknameInput.value);
+      showView("lobby");
+    });
+
+    nicknameInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        setNickname(nicknameInput.value);
+        showView("lobby");
+      }
+    });
+
+    nicknamePill.addEventListener("click", () => {
+      if (currentRoom) return alert("채팅방을 나온 뒤에 닉네임을 변경할 수 있어요!");
+      nicknameInput.value = nickname;
+      showView("welcome");
+    });
+
+    document.getElementById("homeLogo").addEventListener("click", () => {
+      if (!nickname) return;
+      leaveCurrentRoom();
+    });
+
+    // 카테고리 & 방 목록 렌더링
+    function renderCategories() {
+      categoryBar.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.className = `cat-chip ${selectedCategory === cat ? "active" : ""}`;
+        btn.textContent = cat === "전체" ? "🌈 전체" : `# ${cat}`;
+        btn.addEventListener("click", () => {
+          selectedCategory = cat;
+          renderCategories();
+          renderRooms();
+        });
+        categoryBar.appendChild(btn);
       });
     }
-    renderRooms();
-  });
 
-  setInterval(() => {
-    announce();
-    const now = Date.now();
-    for (const [id, r] of rooms) {
-      if (now - r.seen > 13000 && id !== cur?.id) rooms.delete(id);
+    function renderRooms() {
+      const keyword = roomSearchInput.value.trim().toLowerCase();
+      const rooms = getRooms().filter((room) => {
+        const matchCat = selectedCategory === "전체" || room.category === selectedCategory;
+        const matchKey =
+          room.title.toLowerCase().includes(keyword) ||
+          room.host.toLowerCase().includes(keyword);
+        return matchCat && matchKey;
+      });
+
+      roomGrid.innerHTML = "";
+      if (rooms.length === 0) {
+        roomGrid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 48px 0; color: var(--text-muted);">
+          조건에 맞는 방이 없어요 🐣 직접 새로운 방을 만들어 볼까요?
+        </div>`;
+        return;
+      }
+
+      rooms.forEach((room) => {
+        const card = document.createElement("div");
+        card.className = "room-card";
+        card.innerHTML = `
+          <div>
+            <div class="room-card-header">
+              <span class="badge">${escapeHtml(room.category)}</span>
+              <span class="room-count">👥 ${room.count}명 대화중</span>
+            </div>
+            <div class="room-title" style="margin-top: 12px;">${escapeHtml(room.title)}</div>
+          </div>
+          <div class="room-host">방장: ${escapeHtml(room.host)}</div>
+        `;
+        card.addEventListener("click", () => joinRoom(room));
+        roomGrid.appendChild(card);
+      });
     }
-    renderRooms();
-  }, 4000);
 
-  status();
-  return true;
-}
+    roomSearchInput.addEventListener("input", renderRooms);
 
-function status() {
-  $('#status').textContent = `로비 접속 ${lobbyPeers.size + 1}명`;
-}
+    // 방 만들기 모달
+    document.getElementById("openCreateModalBtn").addEventListener("click", () => {
+      document.getElementById("newRoomTitle").value = "";
+      createModal.classList.add("open");
+      document.getElementById("newRoomTitle").focus();
+    });
 
-function announce(to) {
-  if (!cur || !sendRooms) return;
-  const count = chatPeers.size + 1;
-  rooms.set(cur.id, { ...cur, count, seen: Date.now() });
-  sendRooms([{ id: cur.id, name: cur.name, cat: cur.cat, count }], to);
-  renderRooms();
-}
+    document.getElementById("cancelCreateBtn").addEventListener("click", () => {
+      createModal.classList.remove("open");
+    });
 
-function goLobby() {
-  show('lobby');
-  renderChips();
-  renderRooms();
-  boot();
-}
+    document.getElementById("confirmCreateBtn").addEventListener("click", () => {
+      const category = document.getElementById("newRoomCategory").value;
+      const titleInput = document.getElementById("newRoomTitle").value.trim();
+      const title = titleInput || `${nickname}님의 ${category} 채팅방 🎈`;
 
-/* 로비 UI & 카테고리 필터 */
-function renderChips() {
-  const cats = ['전체', ...new Set([...rooms.values()].map(r => r.cat))];
-  if (!cats.includes(activeCat)) activeCat = '전체';
-  const box = $('#cats');
-  box.replaceChildren();
-  for (const c of cats) {
-    const b = el('button', c === activeCat ? 'on' : '', c);
-    b.onclick = () => {
-      activeCat = c;
-      renderChips();
-      renderRooms();
+      const newRoom = {
+        id: "room-" + Date.now(),
+        category,
+        title,
+        host: nickname,
+        count: 1,
+        isBot: true
+      };
+
+      const rooms = [newRoom, ...getRooms()];
+      saveRooms(rooms);
+      channel.postMessage({ type: "ROOMS_UPDATED" });
+      createModal.classList.remove("open");
+      joinRoom(newRoom);
+    });
+
+    // 바로 랜덤 입장
+    document.getElementById("randomMatchBtn").addEventListener("click", () => {
+      const rooms = getRooms().filter(
+        (r) => selectedCategory === "전체" || r.category === selectedCategory
+      );
+      if (!rooms.length) return alert("해당 카테고리에 열린 방이 없어요!");
+      const randomRoom = rooms[Math.floor(Math.random() * rooms.length)];
+      joinRoom(randomRoom);
+    });
+
+    // 채팅방 입장 및 메시지 처리
+    function joinRoom(room) {
+      currentRoom = room;
+      document.getElementById("chatRoomCategory").textContent = room.category;
+      document.getElementById("chatRoomTitle").textContent = room.title;
+      chatMessages.innerHTML = "";
+      showView("chat");
+
+      appendSystemMessage(`'${room.title}' 방에 입장했어요! 서로 배려하며 대화해요 🌸`);
+      channel.postMessage({
+        type: "USER_JOINED",
+        roomId: room.id,
+        sender: nickname
+      });
+    }
+
+    function leaveCurrentRoom() {
+      if (currentRoom) {
+        channel.postMessage({
+          type: "USER_LEFT",
+          roomId: currentRoom.id,
+          sender: nickname
+        });
+        currentRoom = null;
+      }
+      showView("lobby");
+    }
+
+    document.getElementById("leaveRoomBtn").addEventListener("click", leaveCurrentRoom);
+
+    function appendSystemMessage(text) {
+      const div = document.createElement("div");
+      div.className = "msg-system";
+      div.textContent = text;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function appendChatMessage(sender, text, isMe) {
+      const row = document.createElement("div");
+      row.className = `msg-row ${isMe ? "me" : "other"}`;
+
+      const now = new Date().toLocaleTimeString("ko-KR", {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+      row.innerHTML = `
+        ${!isMe ? `<div class="msg-sender">${escapeHtml(sender)}</div>` : ""}
+        <div class="msg-bubble">${escapeHtml(text)}</div>
+        <div class="msg-time">${now}</div>
+      `;
+      chatMessages.appendChild(row);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // 메시지 전송
+    document.getElementById("chatForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text || !currentRoom) return;
+
+      appendChatMessage(nickname, text, true);
+      channel.postMessage({
+        type: "CHAT_MSG",
+        roomId: currentRoom.id,
+        sender: nickname,
+        text
+      });
+
+      input.value = "";
+
+      // 기본 방일 경우 심심하지 않도록 귀여운 방장 봇 응답 (다른 탭 유저가 없을 때도 체험 가능)
+      if (currentRoom.isBot) {
+        triggerFriendlyReply(currentRoom, text);
+      }
+    });
+
+    function triggerFriendlyReply(room, userText) {
+      const replies = [
+        "오 정말요? 저도 그 생각 했어요! 😊",
+        "반가워요! 오늘 기분은 어떠세요? ✨",
+        "헐 대박ㅋㅋ 좀 더 자세히 얘기해 주세요!",
+        "맞아요 맞아요, 저도 완전 공감해요 🍀",
+        "이 카테고리로 이야기 나누니까 재밌네요 🧸"
+      ];
+      setTimeout(() => {
+        if (!currentRoom || currentRoom.id !== room.id) return;
+        const reply = replies[Math.floor(Math.random() * replies.length)];
+        appendChatMessage(room.host, reply, false);
+      }, 900);
+    }
+
+    // 다른 브라우저 탭 간 이벤트 수신
+    channel.onmessage = (event) => {
+      const data = event.data;
+      if (data.type === "ROOMS_UPDATED" && !currentRoom) {
+        renderRooms();
+      }
+      if (!currentRoom || data.roomId !== currentRoom.id) return;
+
+      if (data.type === "USER_JOINED") {
+        appendSystemMessage(`${data.sender}님이 방에 들어왔어요! 👋`);
+      } else if (data.type === "USER_LEFT") {
+        appendSystemMessage(`${data.sender}님이 방을 나갔어요.`);
+      } else if (data.type === "CHAT_MSG") {
+        appendChatMessage(data.sender, data.text, false);
+      }
     };
-    box.append(b);
-  }
-}
 
-function filtered() {
-  const q = $('#q').value.trim().toLowerCase();
-  return [...rooms.values()].filter(r =>
-    (activeCat === '전체' || r.cat === activeCat) &&
-    (!q || r.name.toLowerCase().includes(q) || r.cat.toLowerCase().includes(q))
-  );
-}
-
-function renderRooms() {
-  if (!$('#lobby').hidden) {
-    const sig = [...new Set([...rooms.values()].map(r => r.cat))].join('|');
-    if (sig !== renderRooms.sig) {
-      renderRooms.sig = sig;
-      renderChips();
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
-  }
-  const list = $('#list');
-  list.replaceChildren();
-  const rs = filtered().sort((a, b) => b.count - a.count);
 
-  if (!rs.length) {
-    list.append(el('div', 'empty', '조건에 맞는 방이 없어요. 원하는 카테고리로 첫 방을 만들어 보세요! 🌱'));
-    return;
-  }
-
-  for (const r of rs) {
-    const row = el('div', 'room');
-    const info = el('div', 'info');
-    info.append(el('b', '', r.name));
-    const meta = el('div', 'meta');
-    meta.append(
-      el('span', 'tag', '#' + r.cat),
-      el('span', 'sub', `👥 ${r.count}/${MAX_MEMBERS}명`)
-    );
-    info.append(meta);
-
-    const isHere = r.id === cur?.id;
-    const isFull = r.count >= MAX_MEMBERS;
-    const btn = el('button', 'btn', isHere ? '참여 중' : isFull ? '가득 참' : '입장');
-    btn.disabled = isHere || isFull;
-    btn.onclick = () => enterRoom(r);
-    row.append(info, btn);
-    list.append(row);
-  }
-}
-$('#q').oninput = renderRooms;
-
-/* 방 만들기 */
-for (const s of SUGGEST) {
-  const b = el('button', '', s);
-  b.type = 'button';
-  b.onclick = () => {
-    $('#rCat').value = s;
-    $('#rCat').focus();
-  };
-  $('#sugg').append(b);
-}
-$('#makeBtn').onclick = () => {
-  $('#make').hidden = !$('#make').hidden;
-  if (!$('#make').hidden) $('#rName').focus();
-};
-$('#closeMake').onclick = () => { $('#make').hidden = true; };
-
-$('#make').onsubmit = async e => {
-  e.preventDefault();
-  const name = clean($('#rName').value, 20);
-  const cat = clean($('#rCat').value, 12);
-  if (!name || !cat) return;
-  const ok = await enterRoom({
-    id: Math.random().toString(36).slice(2, 10),
-    name,
-    cat,
-    count: 0
-  });
-  if (ok) {
-    $('#make').hidden = true;
-    $('#rName').value = '';
-    $('#rCat').value = '';
-  }
-};
-
-/* 랜덤 입장 */
-$('#randBtn').onclick = () => {
-  const open = filtered().filter(r => r.count < MAX_MEMBERS && r.id !== cur?.id);
-  if (!open.length) {
-    toast('바로 들어갈 방이 없어요! 새 방을 열어볼까요?');
-    $('#make').hidden = false;
-    $('#rName').focus();
-    return;
-  }
-  enterRoom(open[Math.floor(Math.random() * open.length)]);
-};
-
-/* 채팅방 */
-function addMsg(who, text, me) {
-  const box = $('#msgs');
-  const w = el('div', 'msg' + (me ? ' me' : ''));
-  if (!me) {
-    const n = el('div', 'mn', who);
-    n.style.color = hue(who);
-    w.append(n);
-  }
-  w.append(el('div', 'bub', text));
-  box.append(w);
-  box.scrollTop = box.scrollHeight;
-}
-
-function sys(t) {
-  const box = $('#msgs');
-  box.append(el('div', 'sys', t));
-  box.scrollTop = box.scrollHeight;
-}
-
-function info() {
-  $('#cInfo').textContent = `#${cur.cat} · 👥 ${chatPeers.size + 1}명`;
-}
-
-async function enterRoom(r) {
-  toast('방에 연결하는 중이에요...');
-  if (!(await boot())) {
-    toast('연결 모듈을 불러오지 못했어요. 새로고침해 주세요.');
-    return false;
-  }
-  if (r.count >= MAX_MEMBERS) {
-    toast('방이 가득 찼어요!');
-    return false;
-  }
-  try {
-    if (cur) leaveRoom();
-    cur = { id: r.id, name: r.name, cat: r.cat };
-    chatPeers = new Set();
-    peerNick = new Map();
-
-    $('#msgs').replaceChildren();
-    $('#cName').textContent = cur.name;
-
-    chat = joinRoom({ appId: APP_ID }, 'r-' + cur.id);
-    const [sendMsg, getMsg] = chat.makeAction('chat');
-    const [sendHello, getHello] = chat.makeAction('hello');
-    chat.sendMsg = sendMsg;
-
-    chat.onPeerJoin(id => {
-      chatPeers.add(id);
-      sendHello({ nick }, id);
-      info();
-      announce();
-    });
-    chat.onPeerLeave(id => {
-      sys(`${peerNick.get(id) || '누군가'}님이 나갔어요`);
-      peerNick.delete(id);
-      chatPeers.delete(id);
-      info();
-      announce();
-    });
-    getHello((d, id) => {
-      const n = clean(d?.nick, 12) || '익명';
-      if (!peerNick.has(id)) sys(`${n}님이 들어왔어요 👋`);
-      peerNick.set(id, n);
-    });
-    getMsg((d, id) => {
-      const t = String(d?.text ?? '').trim().slice(0, 300);
-      if (t) addMsg(peerNick.get(id) || '익명', t, false);
-    });
-
-    sys('방에 입장했어요! 다른 분들이 들어오면 바로 알려드릴게요 🐸');
-    info();
-    show('chat');
-    announce();
-    $('#msgIn').focus();
-    return true;
-  } catch (err) {
-    console.error(err);
-    try { chat?.leave(); } catch {}
-    chat = null;
-    cur = null;
-    toast('입장에 실패했어요: ' + (err?.message || err));
-    return false;
-  }
-}
-
-function leaveRoom() {
-  if (!cur) return;
-  if (!chatPeers.size && sendRooms) sendRooms([{ id: cur.id, gone: true }]);
-  rooms.delete(cur.id);
-  chat?.leave();
-  chat = null;
-  cur = null;
-}
-
-$('#leave').onclick = () => {
-  leaveRoom();
-  show('lobby');
-  renderRooms();
-};
-
-$('#send').onsubmit = e => {
-  e.preventDefault();
-  const t = $('#msgIn').value.trim().slice(0, 300);
-  if (!t || !chat) return;
-  chat.sendMsg({ text: t });
-  addMsg(nick, t, true);
-  $('#msgIn').value = '';
-};
-
-addEventListener('beforeunload', () => leaveRoom());
-
-/* 시작 */
-if (nick) {
-  applyNick();
-  goLobby();
-} else {
-  show('gate');
-}
-</script>
+    // 초기화
+    applyTheme(localStorage.getItem("mongle_theme") || "light");
+    if (nickname) {
+      nicknameInput.value = nickname;
+      setNickname(nickname);
+      showView("lobby");
+    } else {
+      nicknameInput.value = generateRandomNickname();
+      showView("welcome");
+    }
+  </script>
 </body>
 </html>
